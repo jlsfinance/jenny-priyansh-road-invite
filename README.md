@@ -1,25 +1,30 @@
-# Jenny & Priyansh — palm road invitation
+# Royal Destination Wedding Invitation Website
 
-Open `index.html` in Chrome or Edge. It is a portable, self-contained HTML file: artwork, the serif and script fonts, and reference audio are embedded. Playback starts silently; tap the speaker to enable music. Replay and timeline controls are below the invitation. No server or installation is required.
+A static, mobile-responsive royal destination wedding invitation recreated from an **REA (`rea-agents`)** analysis of `https://dipenshreya.dilseinvite.in/`.
 
-Invitation details: Jenny & Priyansh; 16 February 2026; Arawali Ananta Elite, Ranakpur, Rajasthan.
+See [REA-ANALYSIS.md](./REA-ANALYSIS.md) for the complete reverse-engineering evidence ledger, architecture breakdown, and observed vs. recreated design notes.
 
-“Save the date” retains calligraphy. Dates, names and venue use the original recreation's Cormorant Garamond serif styling, with an italic serif invitation message. The passengers remain the reference's illustrated couple; they are not photographs of Jenny and Priyansh.
+## Project Structure
 
-## Editable source
+- `index.html` — Semantic 9-stage invitation structure (Curtain Cover, Hero Card, Save the Date Scratch Reveal, 9-Event Timeline, 3D Coverflow Gallery, 6 Function Cards, Arched Farewell Card, Travel & Map, RSVP).
+- `assets/css/style.css` — Cream, espresso, and antique gold palette (`#F9F6F0`, `#32241C`, `#D4A03C`), `Great Vibes` + `Playfair Display` + `Montserrat` typography, 3D curtain parting, coverflow transforms, and responsive breakpoints (`768px`, `640px`).
+- `assets/js/config.js` — Single configuration file (`window.WEDDING_CONFIG`) for couple names, lineage, dates, timeline events, functions, travel contacts, map URLs, RSVP settings, and optional video/audio overrides.
+- `assets/js/main.js` — Interactive petals canvas, Web Audio Raag Bhupali ambient synthesizer (with external MP3 support), curtain intro controller, HiDPI metallic gold scratch card, 3D coverflow carousel, IntersectionObserver video playback, RSVP validation + `localStorage` + WhatsApp link + confetti, and GSAP `ScrollTrigger` reveals.
+- `assets/images/` — Bespoke generated wedding invitation artwork (`ganesh.png`, `save-the-date-bg.png`, `farewell-palace.png`, `gallery-1.png`–`4.png`).
 
-The `DETAILS` object in the HTML controls names, date and venue. Edit `template.html` and run `node build.mjs` to embed the included artwork, fonts and audio into `index.html`. No packages or API keys are needed. For browser screenshots, append `?render=1&t=10.8`. `window.__seekTo(seconds)` provides deterministic animation seeking.
+## Running Locally
 
-## Hosting
+Serve the folder over HTTP (required for clean canvas/audio behavior):
 
-This is a static site. Vercel serves the committed `index.html` without a build step. GitHub pushes to `main` deploy through the connected Vercel project.
+```powershell
+npx --yes serve -l 4173 d:\jenny
+```
 
-## Reference analysis
+Then open `http://localhost:4173` in your browser.
 
-`rea-video survey`, `decompose`, `review` and `apply-review` were run. The source has 346 video frames at 30 fps (11.533 seconds), one continuous composition, and no scene cuts. Its audio container is slightly longer than its visible video.
+## Customizing Content & Media
 
-The recreation separates the palm scenery, road, car and editable typography. The car moves approximately 125 pixels/second down a fixed 720×1280 canvas. Approximate text entrances: date 3.5s; message 5.3s; Jenny 6.0s; ampersand 6.8s; Priyansh 7.4s; venue 8.1s; closing 8.8s; heart 9.5s. Fonts and fades are a reconstruction, not a claim of a pixel-identical source project.
-
-The automated rea-video classifier retained an AI-video label despite the visual review. The observed fixed foliage, unchanging car silhouette/passenger pose, and separate text fades support recreating this as a layered motion composition. Whether the original illustration itself was generated with AI is unverified. Soundtrack provenance and automatic SFX/voice guesses are unverified; the HTML preserves the supplied soundtrack instead of inventing replacements. Audio separation was skipped because no replacement soundtrack was needed.
-
-Browser verification covered desktop/mobile layout, font/image loading, timeline seeking, play/pause, replay and the music toggle. Local analysis inputs and verification captures are excluded from this repository.
+1. **Couple, Events, Travel & WhatsApp RSVP:** Edit `assets/js/config.js` (`window.WEDDING_CONFIG`).
+2. **Photos:** Replace files in `assets/images/` or update image paths under `WEDDING_CONFIG.gallery.images`.
+3. **Optional Intro Videos / Music MP3:** Set `WEDDING_CONFIG.media.introVideoDesktop`, `introVideoMobile`, and `bgMusicSrc` in `assets/js/config.js`. When left blank, the invitation uses its built-in 3D parting velvet drapes and Web Audio ambient chimes.
+4. **Optional Backend RSVP Endpoint:** Set `WEDDING_CONFIG.rsvp.rsvpEndpoint` (e.g., `/api/rsvp`) to POST JSON submissions automatically in addition to `localStorage` and WhatsApp formatting.
