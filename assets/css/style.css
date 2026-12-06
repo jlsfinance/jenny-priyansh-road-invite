@@ -1,0 +1,480 @@
+:root {
+  --lavender: #7D6387;
+  --plum: #5C4766;
+  --plum-deep: #3B2D47;
+  --blush: #F4C4C2;
+  --ivory: #FBF6EE;
+  --gold: #DFB766;
+  --gold-dark: #9B7124;
+  --yamuna: #9CB4C8;
+  --ink: #34283D;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #EDE3EE 0%, #FAF3EC 45%, #E7EEF3 100%);
+  overflow-x: hidden;
+}
+
+body.locked { overflow: hidden; }
+
+.petals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* VRINDAVAN YAMUNA FLUTE COVER */
+.flute-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 58px 20px 26px;
+  transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+}
+
+.flute-gate.opened {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.yamuna-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.skip-flute-btn {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 75;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(92, 71, 102, 0.58);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.flute-card {
+  position: relative;
+  z-index: 4;
+  max-width: 620px;
+  width: 100%;
+  padding: 28px 24px 32px;
+  border-radius: 24px;
+  background: rgba(112, 87, 118, 0.56);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 240, 232, 0.28);
+  text-align: center;
+  color: #FFFDFB;
+}
+
+.radhe-script {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.35rem;
+  font-weight: 400;
+  margin: 0 0 6px;
+  color: #FFF6ED;
+}
+
+.radhe-script.sm { font-size: 2rem; color: var(--gold); }
+
+.flute-heading {
+  margin: 0;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  line-height: 1.2;
+}
+
+.bansuri-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.bansuri-body {
+  position: relative;
+  width: min(460px, 88vw);
+  height: 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F8DF9D 0%, #D9A94F 50%, #9F6D26 100%);
+  border: 1.5px solid #FFE8B5;
+  box-shadow: 0 12px 32px rgba(40, 24, 52, 0.35);
+  transform: rotate(-4deg);
+  display: flex;
+  align-items: center;
+  padding-left: 72px;
+  padding-right: 28px;
+}
+
+.morpankh-svg {
+  position: absolute;
+  left: -6px;
+  top: -42px;
+  width: 78px;
+  height: 78px;
+  pointer-events: none;
+}
+
+.flute-holes {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flute-hole {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #FFF2CA;
+  background: #3B2814;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.flute-hole.played {
+  background: #DFB766;
+  border-color: #fff;
+}
+
+.note-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 246, 210, 0.88);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flute-hole.active-note .note-ring {
+  opacity: 1;
+  animation: noteRipple 1.6s ease-out infinite;
+}
+
+@keyframes noteRipple {
+  0% { transform: scale(0.7); opacity: 0.95; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.lotus-pond-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 1.7rem;
+}
+
+.lotus-bud {
+  opacity: 0.42;
+  transform: scale(0.8);
+  transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.45s ease;
+}
+
+.lotus-bud.bloomed {
+  opacity: 1;
+  transform: scale(1.3);
+  filter: drop-shadow(0 0 12px rgba(255, 192, 203, 0.85));
+}
+
+.flute-pill {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(88, 74, 108, 0.86);
+  color: #fff;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.flute-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.flute-bar { width: 46px; height: 3px; background: rgba(255, 255, 255, 0.3); overflow: hidden; border-radius: 2px; }
+.flute-bar i { display: block; width: 0%; height: 100%; background: #FFE6AE; transition: width 0.35s ease; }
+
+/* MUSIC FAB */
+.music-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: rgba(59, 45, 71, 0.92);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.eq-bars { display: flex; align-items: center; gap: 3px; height: 15px; }
+.eq-bars i { display: block; width: 2.5px; height: 6px; background: #FFE6AE; font-style: normal; }
+body.playing .eq-bars i:nth-child(odd) { animation: fluteEq 0.6s ease-in-out infinite alternate; }
+body.playing .eq-bars i:nth-child(even) { animation: fluteEq 0.75s ease-in-out 0.15s infinite alternate; }
+@keyframes fluteEq { from { height: 5px; } to { height: 14px; } }
+
+/* INNER INVITATION */
+.yamuna-hero {
+  min-height: 88vh;
+  background: linear-gradient(180deg, #987E9F 0%, #D9A9AB 46%, #F6D8CE 76%, #B4C8D8 100%);
+  display: grid;
+  place-items: center;
+  padding: 54px 18px;
+  text-align: center;
+}
+
+.hero-card {
+  max-width: 540px;
+  width: 100%;
+  background: rgba(59, 45, 71, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(223, 183, 102, 0.65);
+  border-radius: 28px;
+  padding: 36px 24px;
+  color: #FFFDF8;
+}
+
+.hero-mantra { font-family: "Noto Serif Devanagari", serif; color: var(--gold); margin: 0 0 12px; }
+
+.ganesh-medallion {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  padding: 5px;
+  background: radial-gradient(circle, #FFFDF7 62%, #EAD7B6 100%);
+  border: 1.5px solid var(--gold);
+  overflow: hidden;
+}
+
+.ganesh-medallion img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; mix-blend-mode: multiply; }
+
+.hero-kicker { font-family: "Cinzel", serif; font-size: 0.72rem; letter-spacing: 0.24em; color: #F5DCC4; margin: 0 0 10px; }
+
+.hero-couple {
+  margin: 0 0 14px;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(3.3rem, 9vw, 4.4rem);
+  line-height: 1.02;
+  color: #FFF8EC;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-couple em { font-size: 1.8rem; color: var(--gold); margin: 2px 0; }
+.hero-date-pill {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 183, 102, 0.7);
+  background: rgba(255, 250, 240, 0.14);
+  font-family: "Cinzel", serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+}
+
+.hero-scroll { display: block; margin-top: 18px; color: #F7DC9F; text-decoration: none; font-style: italic; font-size: 1.08rem; }
+
+.dusk-section { max-width: 680px; margin: 36px auto; padding: 0 18px; text-align: center; }
+
+.card-glass {
+  background: rgba(255, 252, 247, 0.92);
+  border: 1.5px solid rgba(223, 183, 102, 0.55);
+  border-radius: 22px;
+  padding: 32px 22px;
+  box-shadow: 0 12px 32px rgba(59, 45, 71, 0.1);
+}
+
+.gold-kicker { font-family: "Cinzel", serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold-dark); margin: 0 0 8px; }
+.serif-h2 { font-size: 2rem; font-weight: 500; color: var(--plum-deep); margin: 0 0 10px; }
+.prose-italic { font-style: italic; font-size: 1.12rem; color: #5C4F63; max-width: 480px; margin: 0 auto 20px; }
+
+.fam-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fam-pill { padding: 16px; border-radius: 14px; background: #FAF3EE; border: 1px solid rgba(223, 183, 102, 0.45); }
+.fam-pill span { font-family: "Cinzel", serif; font-size: 0.64rem; letter-spacing: 0.16em; color: var(--gold-dark); }
+.fam-pill h3 { margin: 6px 0 0; font-size: 1.25rem; color: var(--plum-deep); }
+
+/* SCRATCH CARD */
+.scratch-box {
+  position: relative;
+  max-width: 410px;
+  min-height: 158px;
+  margin: 0 auto 10px;
+  border-radius: 16px;
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #FFFDF8 0%, #F7E8EE 100%);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.scratch-inner h3 { margin: 4px 0; font-family: "Cinzel", serif; color: var(--plum-deep); font-size: 1.35rem; }
+.scratch-inner p { margin: 0; color: #5C4F63; }
+
+.scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; transition: opacity 0.45s ease; }
+.scratch-box.revealed .scratch-canvas { opacity: 0; pointer-events: none; }
+
+.reveal-btn { background: none; border: 0; color: var(--plum); font-style: italic; text-decoration: underline; cursor: pointer; margin-bottom: 18px; }
+
+.cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 420px; margin: 0 auto 18px; }
+.cd-box { background: #FAF3EE; border: 1px solid rgba(223, 183, 102, 0.5); border-radius: 12px; padding: 12px 6px; }
+.cd-box strong { display: block; font-family: "Cinzel", serif; font-size: 1.45rem; color: var(--plum-deep); }
+.cd-box span { font-family: "Cinzel", serif; font-size: 0.62rem; letter-spacing: 0.12em; color: var(--gold-dark); }
+
+.plum-cal-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--plum-deep);
+  color: #F7DC9F;
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+/* EVENTS & GALLERY */
+.events-stack { display: grid; gap: 16px; }
+.ev-card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  background: rgba(255, 252, 247, 0.94);
+  border: 1px solid rgba(223, 183, 102, 0.5);
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.ev-card img { width: 112px; height: 112px; border-radius: 12px; object-fit: cover; }
+.ev-card h3 { margin: 2px 0 4px; font-size: 1.3rem; color: var(--plum-deep); }
+.ev-day { font-family: "Cinzel", serif; font-size: 0.66rem; letter-spacing: 0.12em; color: var(--gold-dark); margin: 0; }
+.ev-meta { margin: 0; color: #5C4F63; font-size: 0.98rem; }
+
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gal-tile { padding: 0; border: 1px solid rgba(223, 183, 102, 0.5); border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer; }
+.gal-tile img { display: block; width: 100%; height: 190px; object-fit: cover; }
+
+.travel-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.travel-pills span { padding: 6px 14px; border-radius: 999px; background: #FAF3EE; border: 1px solid rgba(223, 183, 102, 0.45); font-size: 0.9rem; }
+.map-box { height: 230px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(223, 183, 102, 0.6); }
+.map-box iframe { width: 100%; height: 100%; border: 0; }
+
+/* RSVP */
+.rsvp-form { text-align: left; }
+.rsvp-form label { display: block; font-family: "Cinzel", serif; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--gold-dark); margin: 12px 0 5px; }
+.rsvp-form input, .rsvp-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(223, 183, 102, 0.6);
+  background: #FAF6F1;
+  font-family: inherit;
+  font-size: 1.05rem;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.attend-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.v-attend { padding: 10px; border-radius: 10px; border: 1px solid rgba(92, 71, 102, 0.4); background: #fff; cursor: pointer; font-family: "Cinzel", serif; font-size: 0.7rem; }
+.v-attend.active { background: var(--plum-deep); color: #F7DC9F; }
+
+.v-checks { display: grid; gap: 7px; margin-bottom: 16px; }
+.v-chk { display: flex; align-items: center; gap: 8px; }
+.v-chk input { width: 16px; height: 16px; accent-color: var(--plum-deep); }
+
+.plum-submit-btn {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--plum-deep);
+  color: #F7DC9F;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.rsvp-status { display: none; margin-top: 14px; padding: 12px; border: 1px solid var(--gold); border-radius: 12px; background: #FAF3EE; text-align: center; }
+.rsvp-status.show { display: block; }
+.wa-cta { display: inline-block; margin-top: 8px; padding: 8px 16px; border-radius: 999px; background: var(--plum-deep); color: #F7DC9F; text-decoration: none; font-family: "Cinzel", serif; font-size: 0.72rem; }
+
+.yamuna-footer {
+  background: var(--plum-deep);
+  color: #FFFDF8;
+  padding: 48px 20px 64px;
+  text-align: center;
+}
+
+.footer-names { font-family: "Great Vibes", cursive; font-size: 2.7rem; font-weight: 400; margin: 0 0 6px; }
+.footer-sub { margin: 0 0 18px; color: #E9D8DF; }
+.share-btn { padding: 9px 22px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: #F7DC9F; font-family: "Cinzel", serif; font-size: 0.72rem; cursor: pointer; }
+
+.lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(40, 28, 50, 0.88); display: none; place-items: center; padding: 20px; }
+.lightbox.open { display: grid; }
+.lb-figure { margin: 0; max-width: 480px; width: 100%; background: #FFFDF8; padding: 12px; border-radius: 14px; text-align: center; }
+.lb-figure img { width: 100%; max-height: 70vh; object-fit: cover; border-radius: 10px; }
+.lb-close { position: fixed; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #fff; background: rgba(59, 45, 71, 0.8); color: #fff; font-size: 1.3rem; cursor: pointer; }
+
+.toast-msg {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 90;
+  background: var(--plum-deep);
+  color: #F7DC9F;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 580px) {
+  .fam-duo, .gallery-grid, .two-col { grid-template-columns: 1fr; }
+}
