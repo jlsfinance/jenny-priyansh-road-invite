@@ -179,12 +179,6 @@ function hydrateFromConfig(cfg) {
       }
 
       arch.append(kicker, titleBlock, metaBox);
-      if (fn.attire) {
-        const attire = document.createElement("p");
-        attire.className = "function-attire";
-        attire.textContent = `Attire: ${fn.attire}`;
-        arch.appendChild(attire);
-      }
       card.appendChild(arch);
       functionsGrid.appendChild(card);
     });

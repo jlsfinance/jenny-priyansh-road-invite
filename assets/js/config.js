@@ -139,7 +139,6 @@ window.WEDDING_CONFIG = {
         date: "15 February 2027",
         time: "11:00 AM – 2:00 PM",
         venue: "Pool Side",
-        attire: "Shades of Yellow & Ivory",
         videoSrc: ""
       },
       {
@@ -164,7 +163,6 @@ window.WEDDING_CONFIG = {
         date: "16 February 2027",
         time: "6:30 PM – 8:00 PM",
         venue: "Resort Porch",
-        attire: "Royal Ethnic & Safas",
         videoSrc: ""
       },
       {
@@ -182,7 +180,6 @@ window.WEDDING_CONFIG = {
         date: "16 February 2027",
         time: "8:30 PM Onwards",
         venue: "Grand Lawn",
-        attire: "Black Tie & Regal Couture",
         videoSrc: ""
       },
       {
@@ -192,8 +189,7 @@ window.WEDDING_CONFIG = {
         subtitle: "Sacred Vows Under the Sky",
         date: "16 February 2027",
         time: "11:00 PM",
-        venue: "Pool Side",
-        attire: "Traditional Heritage Silks"
+        venue: "Pool Side"
       }
     ]
   },

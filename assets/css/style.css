@@ -1111,8 +1111,7 @@ img {
   overflow-wrap: anywhere;
 }
 
-.function-subtitle,
-.function-attire {
+.function-subtitle {
   margin: 6px 0 0;
   color: #73584c;
   font: italic 0.86rem/1.45 var(--font-serif);
