@@ -35,12 +35,6 @@ function hydrateFromConfig(cfg) {
     metaDesc.setAttribute("content", cfg.metaDescription);
   }
 
-  // Curtain monogram & label
-  const gInitial = cfg.groom?.firstName ? cfg.groom.firstName[0] : "J";
-  const bInitial = cfg.bride?.firstName ? cfg.bride.firstName[0] : "P";
-  setText("curtain-monogram", `${gInitial} & ${bInitial}`);
-  setText("curtain-date-label", cfg.curtainDateLabel);
-
   // Hero section
   setText("hero-mantra", cfg.auspiciousMantra);
   setText("hero-host-one", cfg.hostsDisplay?.firstName);
@@ -89,11 +83,13 @@ function hydrateFromConfig(cfg) {
       meta.className = "timeline-event-meta";
       meta.textContent = evt.dateTime;
 
-      const venue = document.createElement("p");
-      venue.className = "timeline-event-venue";
-      venue.textContent = evt.venue;
-
-      card.append(title, meta, venue);
+      card.append(title, meta);
+      if (evt.venue) {
+        const venue = document.createElement("p");
+        venue.className = "timeline-event-venue";
+        venue.textContent = evt.venue;
+        card.appendChild(venue);
+      }
       slot.appendChild(card);
       row.append(badge, slot);
       timelineList.appendChild(row);
@@ -127,8 +123,12 @@ function hydrateFromConfig(cfg) {
     functionsGrid.replaceChildren();
     cfg.functions.cards.forEach((fn) => {
       const card = document.createElement("article");
-      card.className = `function-card-item ${fn.theme || "theme-haldi"}`;
+      card.className = `function-card-item ${fn.theme || "theme-carniwal"}`;
 
+      const art = document.createElement("div");
+      art.className = "function-art";
+      art.setAttribute("aria-hidden", "true");
+      card.appendChild(art);
       if (fn.videoSrc) {
         const video = document.createElement("video");
         video.className = "function-bg-video";
@@ -137,7 +137,7 @@ function hydrateFromConfig(cfg) {
         video.muted = true;
         video.playsInline = true;
         video.preload = "metadata";
-        card.appendChild(video);
+        art.appendChild(video);
       }
 
       const arch = document.createElement("div");
@@ -147,21 +147,17 @@ function hydrateFromConfig(cfg) {
       kicker.className = "function-kicker";
       kicker.textContent = fn.kicker || "";
 
-      const iconWrap = document.createElement("div");
-      iconWrap.className = "function-icon-crest";
-      iconWrap.setAttribute("aria-hidden", "true");
-      const icon = document.createElement("i");
-      icon.className = `bi ${fn.icon || "bi-stars"}`;
-      iconWrap.appendChild(icon);
-
       const titleBlock = document.createElement("div");
       titleBlock.className = "function-title-block";
       const h3 = document.createElement("h3");
       h3.textContent = fn.title || "";
-      const sub = document.createElement("p");
-      sub.className = "function-subtitle";
-      sub.textContent = fn.subtitle || "";
-      titleBlock.append(h3, sub);
+      titleBlock.appendChild(h3);
+      if (fn.subtitle) {
+        const sub = document.createElement("p");
+        sub.className = "function-subtitle";
+        sub.textContent = fn.subtitle;
+        titleBlock.appendChild(sub);
+      }
 
       const metaBox = document.createElement("div");
       metaBox.className = "function-meta-box";
@@ -171,16 +167,21 @@ function hydrateFromConfig(cfg) {
       const timeLine = document.createElement("p");
       timeLine.className = "function-meta-line";
       timeLine.textContent = fn.time || "";
-      const venuePill = document.createElement("span");
-      venuePill.className = "function-venue-pill";
-      venuePill.textContent = fn.venue || "";
-      metaBox.append(dateLine, timeLine, venuePill);
+      metaBox.append(dateLine, timeLine);
+      if (fn.venue) {
+        const venuePill = document.createElement("span");
+        venuePill.className = "function-venue-pill";
+        venuePill.textContent = fn.venue;
+        metaBox.appendChild(venuePill);
+      }
 
-      const attire = document.createElement("p");
-      attire.className = "function-attire";
-      attire.textContent = fn.attire ? `Attire: ${fn.attire}` : "";
-
-      arch.append(kicker, iconWrap, titleBlock, metaBox, attire);
+      arch.append(kicker, titleBlock, metaBox);
+      if (fn.attire) {
+        const attire = document.createElement("p");
+        attire.className = "function-attire";
+        attire.textContent = `Attire: ${fn.attire}`;
+        arch.appendChild(attire);
+      }
       card.appendChild(arch);
       functionsGrid.appendChild(card);
     });
@@ -244,10 +245,6 @@ function hydrateFromConfig(cfg) {
     directionsLink.href = cfg.venue.mapsDirectionsUrl;
   }
 
-  // RSVP
-  setText("rsvp-intro-quote", cfg.rsvp?.introQuote);
-  setText("rsvp-eyebrow", cfg.rsvp?.eyebrow);
-  setText("rsvp-title", cfg.rsvp?.title);
 }
 
 /* ==========================================================================
@@ -1238,106 +1235,39 @@ function initFunctionVideos() {
    ========================================================================== */
 function initRSVPForm(cfg) {
   const form = document.getElementById("wedding-rsvp-form");
-  const successCard = document.getElementById("rsvp-success-card");
-  const errorAlert = document.getElementById("rsvp-error-alert");
-  const whatsappLink = document.getElementById("rsvp-whatsapp-link");
-  const summaryEl = document.getElementById("rsvp-success-summary");
-  const resetBtn = document.getElementById("rsvp-reset-btn");
+  const number = cfg.rsvp?.whatsappNumber?.replace(/[^0-9]/g, "");
+  if (!form || !number) return;
 
-  if (!form) return;
+  const nameInput = form.elements.namedItem("name");
+  const submitButton = form.querySelector('button[type="submit"]');
+  nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
 
-  function showError(msg) {
-    if (!errorAlert) return;
-    errorAlert.textContent = msg;
-    errorAlert.classList.remove("d-none");
-  }
-
-  function clearError() {
-    if (!errorAlert) return;
-    errorAlert.textContent = "";
-    errorAlert.classList.add("d-none");
-  }
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    clearError();
-
-    const name = document.getElementById("rsvp-name")?.value.trim() || "";
-    const phone = document.getElementById("rsvp-phone")?.value.trim() || "";
-    const guests = document.getElementById("rsvp-guests")?.value.trim() || "";
-    const message = document.getElementById("rsvp-message")?.value.trim() || "";
-
-    if (!name || !phone || !guests) {
-      showError("Please enter your name, phone number, and number of guests.");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = nameInput.value.trim();
+    if (!name) {
+      nameInput.setCustomValidity("कृपया अपना नाम लिखें।");
+      nameInput.reportValidity();
       return;
     }
 
-    const payload = {
-      name,
-      phone,
-      guests,
-      message,
-      submittedAt: new Date().toISOString()
-    };
+    const details = new FormData(form);
+    const travelNumber = details.get("travelNumber").trim();
+    const couple = `${cfg.groom?.firstName || "Jenny"} & ${cfg.bride?.firstName || "Priyansh"}`;
+    const message = [
+      `*${couple} की शादी का RSVP*`,
+      "",
+      `नाम: ${name}`,
+      `आने की तारीख: ${details.get("arrivalDate")}`,
+      `पहुँचने का समय: ${details.get("arrivalTime")} IST`,
+      `मेहमानों की संख्या: ${details.get("guests")}`,
+      `यात्रा का माध्यम: ${details.get("travelMode")}`
+    ];
+    if (travelNumber) message.push(`ट्रेन / बस नंबर: ${travelNumber}`);
 
-    const storageKey = cfg.rsvp?.storageKey || "wedding_rsvp_entries";
-    try {
-      const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      stored.push(payload);
-      localStorage.setItem(storageKey, JSON.stringify(stored));
-    } catch (_) {}
-
-    const endpoint = cfg.rsvp?.rsvpEndpoint || "";
-    if (endpoint) {
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      }).catch(() => {});
-    }
-
-    const coupleDisplay =
-      `${cfg.groom?.firstName || "Jenny"} & ${cfg.bride?.firstName || "Priyansh"}`;
-    const venueLine = `${cfg.venue?.title || "Arawali Ananta"}, ${
-      cfg.venue?.subtitle || "Sadadi (Sadri), Rajasthan"
-    }`;
-    const datesLine = cfg.timeline?.title || "15–16 February 2027";
-
-    const waText =
-      `✨ *RSVP for ${coupleDisplay}'s Wedding Celebration* ✨\n\n` +
-      `👤 *Guest Name:* ${name}\n` +
-      `📞 *Phone:* ${phone}\n` +
-      `👥 *Number of Guests:* ${guests}\n` +
-      `💬 *Message:* ${message || "Looking forward to celebrating with you!"}\n\n` +
-      `📍 *Venue:* ${venueLine}\n` +
-      `📅 *Dates:* ${datesLine}`;
-
-    const whatsappNumber = (cfg.rsvp?.whatsappNumber || "919800011111").replace(/[^\d]/g, "");
-    const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waText)}`;
-
-    if (whatsappLink) {
-      whatsappLink.href = waUrl;
-    }
-    if (summaryEl) {
-      summaryEl.textContent = `Thank you, ${name} (${guests}). Your response has been saved locally and is ready to share via WhatsApp.`;
-    }
-
-    form.classList.add("d-none");
-    if (successCard) successCard.classList.remove("d-none");
-
-    if (typeof confetti !== "undefined") {
-      confetti({ particleCount: 70, spread: 75, origin: { y: 0.6 } });
-    }
+    window.location.assign(`https://wa.me/${number}?text=${encodeURIComponent(message.join("\n"))}`);
   });
-
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      form.reset();
-      clearError();
-      if (successCard) successCard.classList.add("d-none");
-      form.classList.remove("d-none");
-    });
-  }
+  submitButton.disabled = false;
 }
 
 /* ==========================================================================
@@ -1390,7 +1320,7 @@ function initGSAPScrollAnimations() {
       y: 28,
       opacity: 0,
       duration: 0.7,
-      delay: (idx % 3) * 0.1,
+      delay: (idx % 4) * 0.08,
       ease: "power2.out"
     });
   });

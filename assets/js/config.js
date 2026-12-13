@@ -4,11 +4,12 @@
  * Edit this file to personalize couple details, events, contacts, and media.
  * ==========================================================================
  */
+const jennyFamilyDeskNumber = "+919413821007";
+
 window.WEDDING_CONFIG = {
   pageTitle: "Jenny & Priyansh — Wedding Invitation | Arawali Ananta, Sadadi",
   metaDescription:
     "You are cordially invited to celebrate the royal wedding of Jenny and Priyansh at Arawali Ananta, Sadadi (Sadri), Rajasthan on 15th & 16th February 2027.",
-  curtainDateLabel: "15–16 FEB 2027 • SADADI",
 
   auspiciousMantra: "|| श्री गणेशाय नमः ||",
   hostsDisplay: {
@@ -47,50 +48,46 @@ window.WEDDING_CONFIG = {
         side: "right",
         emoji: "🏰",
         title: "Check-in & Welcome",
-        dateTime: "15 Feb | 10:00 AM onwards",
+        dateTime: "15 Feb | 06:00 AM onwards",
         venue: "Arawali Ananta"
       },
       {
         side: "left",
+        emoji: "🪔",
+        title: "Vinayak Sthapna",
+        dateTime: "15 Feb | 08:00 AM"
+      },
+      {
+        side: "right",
         emoji: "💛",
-        title: "Haldi Ceremony",
-        dateTime: "15 Feb | 1:00 PM to 4:00 PM",
+        title: "Carniwal",
+        dateTime: "15 Feb | 11:00 AM to 2:00 PM",
         venue: "Pool Side"
       },
       {
-        side: "right",
+        side: "left",
         emoji: "🎶",
-        title: "Arabic Night",
-        dateTime: "15 Feb | 07:00 PM onwards",
-        venue: "Char Bagh Lawn"
-      },
-      {
-        side: "left",
-        emoji: "🎪",
-        title: "Rajasthani Mela",
-        dateTime: "16 Feb | 11:30 AM to 2:30 PM",
-        venue: "Garden Lawn"
+        title: "DJ Night",
+        dateTime: "15 Feb | 07:00 PM onwards"
       },
       {
         side: "right",
-        emoji: "🐎",
-        title: "Gurchadi",
-        dateTime: "16 Feb | 03:00 PM",
-        venue: "At Mandir"
+        emoji: "✨",
+        title: "Mandhetani",
+        dateTime: "16 Feb | 11:30 AM to 2:30 PM"
       },
       {
         side: "left",
-        emoji: "🌸",
-        title: "Jaimala & Phere",
-        dateTime: "16 Feb | 4:00 PM – 6:00 PM",
-        venue: "Central Courtyard"
-      },
-      {
-        side: "right",
         emoji: "🎺",
         title: "Baraat Procession",
         dateTime: "16 Feb | 07:00 PM to 08:00 PM",
         venue: "Resort Porch"
+      },
+      {
+        side: "right",
+        emoji: "🌸",
+        title: "Barat Swagat & Jaimala",
+        dateTime: "16 Feb | 8:00 PM"
       },
       {
         side: "left",
@@ -101,9 +98,9 @@ window.WEDDING_CONFIG = {
       },
       {
         side: "right",
-        emoji: "🙏",
-        title: "Farewell with Blessings",
-        dateTime: "17 Feb | 8:00 AM - 11:00 AM",
+        emoji: "🔥",
+        title: "Phere",
+        dateTime: "16 Feb | 11:00 PM",
         venue: "Pool Side"
       }
     ]
@@ -125,52 +122,35 @@ window.WEDDING_CONFIG = {
     title: "The Functions",
     cards: [
       {
-        theme: "theme-haldi",
-        kicker: "DAY ONE • AFTERNOON",
-        title: "Haldi Ceremony",
-        subtitle: "Sunlit Turmeric & Marigold",
+        theme: "theme-vinayak",
+        kicker: "DAY ONE • MORNING",
+        title: "Vinayak Sthapna",
         date: "15 February 2027",
-        time: "1:00 PM – 4:00 PM",
+        time: "8:00 AM"
+      },
+      {
+        theme: "theme-carniwal",
+        kicker: "DAY ONE • MIDDAY",
+        title: "Carniwal",
+        date: "15 February 2027",
+        time: "11:00 AM – 2:00 PM",
         venue: "Pool Side",
         attire: "Shades of Yellow & Ivory",
-        icon: "bi-brightness-high",
         videoSrc: ""
       },
       {
-        theme: "theme-arabic",
+        theme: "theme-dj",
         kicker: "DAY ONE • EVENING",
-        title: "Arabic Night",
-        subtitle: "Lanterns, Oud & Sangeet",
+        title: "DJ Night",
         date: "15 February 2027",
-        time: "7:00 PM Onwards",
-        venue: "Char Bagh Lawn",
-        attire: "Indo-Western Glam & Emerald",
-        icon: "bi-moon-stars",
-        videoSrc: ""
+        time: "7:00 PM Onwards"
       },
       {
-        theme: "theme-mela",
+        theme: "theme-mandhetani",
         kicker: "DAY TWO • MIDDAY",
-        title: "Rajasthani Mela",
-        subtitle: "Folk Rhythms & Courtyard Carnival",
+        title: "Mandhetani",
         date: "16 February 2027",
-        time: "11:30 AM – 2:30 PM",
-        venue: "Garden Lawn",
-        attire: "Vibrant Bandhani & Festive Prints",
-        icon: "bi-stars",
-        videoSrc: ""
-      },
-      {
-        theme: "theme-phere",
-        kicker: "DAY TWO • SUNSET",
-        title: "Jaimala & Phere",
-        subtitle: "Sacred Vows Under the Sky",
-        date: "16 February 2027",
-        time: "4:00 PM – 6:00 PM",
-        venue: "Central Courtyard",
-        attire: "Traditional Heritage Silks",
-        icon: "bi-flower1",
-        videoSrc: ""
+        time: "11:30 AM – 2:30 PM"
       },
       {
         theme: "theme-baraat",
@@ -181,20 +161,35 @@ window.WEDDING_CONFIG = {
         time: "7:00 PM – 8:00 PM",
         venue: "Resort Porch",
         attire: "Royal Ethnic & Safas",
-        icon: "bi-music-note-beamed",
         videoSrc: ""
+      },
+      {
+        theme: "theme-jaimala",
+        kicker: "DAY TWO • EVENING",
+        title: "Barat Swagat & Jaimala",
+        date: "16 February 2027",
+        time: "8:00 PM"
       },
       {
         theme: "theme-reception",
         kicker: "DAY TWO • GALA NIGHT",
-        title: "Royal Reception",
+        title: "Reception",
         subtitle: "Starlit Toast & Candlelight Feast",
         date: "16 February 2027",
         time: "8:30 PM Onwards",
         venue: "Grand Lawn",
         attire: "Black Tie & Regal Couture",
-        icon: "bi-gem",
         videoSrc: ""
+      },
+      {
+        theme: "theme-phere",
+        kicker: "DAY TWO • NIGHT",
+        title: "Phere",
+        subtitle: "Sacred Vows Under the Sky",
+        date: "16 February 2027",
+        time: "11:00 PM",
+        venue: "Pool Side",
+        attire: "Traditional Heritage Silks"
       }
     ]
   },
@@ -234,8 +229,8 @@ window.WEDDING_CONFIG = {
     contacts: [
       {
         name: "Jenny's Family Desk",
-        label: "INDIA +91 98000 11111",
-        href: "tel:+919800011111"
+        label: `INDIA ${jennyFamilyDeskNumber}`,
+        href: `tel:${jennyFamilyDeskNumber}`
       },
       {
         name: "Priyansh's Family Desk",
@@ -251,12 +246,7 @@ window.WEDDING_CONFIG = {
   },
 
   rsvp: {
-    introQuote: "Your gracious presence will make the occasion truly special.",
-    eyebrow: "KINDLY RESPOND",
-    title: "RSVP",
-    whatsappNumber: "919800011111",
-    rsvpEndpoint: "",
-    storageKey: "wedding_rsvp_entries"
+    whatsappNumber: jennyFamilyDeskNumber
   },
 
   media: {
