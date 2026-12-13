@@ -1,0 +1,120 @@
+.language-switch, #slideshow, .function-music {
+  font: 600 .8rem/1.4 var(--font-sans);
+  border: 1px solid #d6b982;
+  color: #613549;
+  background: #fff8ed;
+  border-radius: 30px;
+  padding: 9px 16px;
+}
+.language-switch {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  left: 20px;
+  z-index: 9991;
+  box-shadow: 0 4px 18px #401f321a;
+}
+#guest-greeting {
+  font: italic 1.55rem var(--font-serif);
+  color: #803c54;
+  overflow-wrap: anywhere;
+}
+#slideshow { display:block; margin:24px auto 12px }
+.gallery-section .container { position:relative; z-index:100 }
+.function-art { content-visibility: auto }
+.countdown:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  margin: -14px auto 52px;
+  color: #76394d;
+  text-align:center;
+  font: 600 .72rem var(--font-sans);
+}
+.countdown span { width: min(21vw, 110px); }
+.countdown span + span { border-left:1px solid #d3b887 }
+.countdown b { display:block; font: 500 clamp(1.6rem,6vw,2.6rem)/1.4 Georgia,serif; }
+.calendar-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent,#73384c);
+  font: 600 .8rem/1.6 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.farewell-section .calendar-link { color: #fff0ca }
+.function-music {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font: 1.3rem Georgia,serif;
+  color: var(--accent);
+}
+.function-music[aria-pressed=true] { background: var(--accent); color: white }
+html:lang(hi) :is(.section-script-title,.hero-couple-name,.save-date-script,.function-title-block h3,.farewell-heading,.scratch-reveal-date,.timeline-event-title,.hero-with-word) {
+  font-family: "Nirmala UI","Noto Sans Devanagari",sans-serif;
+  font-size: clamp(1.5rem,5vw,2.6rem);
+  font-weight:600;
+  line-height:1.45;
+}
+html:lang(hi) :is(.function-title-block h3,.timeline-event-title,.scratch-reveal-date) { font-size:1.3rem }
+html:lang(hi) :is(p,span,button,h3,.calendar-link,.farewell-monogram) {letter-spacing:normal}
+.gold-dust, .curtain-crest-wrap::after, .function-art::after {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gold-dust {
+    background-image: radial-gradient(circle, #ffe7af 1px,transparent 2px), radial-gradient(circle,#ffe0a7 1px,transparent 1.6px);
+    background-size: 119px 173px, 83px 109px;
+    animation: drift 15s linear infinite;
+    opacity:.55;
+  }
+  .curtain-crest-wrap::after {
+    content:"";
+    margin:auto;
+    bottom:64px;
+    width:min(76vw,310px,max(80px,calc(100svh - 250px)));
+    aspect-ratio:1;
+    border-radius:50%;
+    background:linear-gradient(115deg, transparent 40%,#ffeabe55 50%, transparent 60%) 100% 0 / 350% 100%;
+    animation: foil 5s ease-in-out infinite;
+  }
+  .curtain-pleats { animation: silk 5s ease-in-out infinite alternate; }
+  .playing .gallery-card.current img { animation: portrait 6s ease-out both }
+  .function-art::after {
+    content:"";
+    background:radial-gradient(ellipse at 50% 85%,#ffdb7d80,transparent 50%);
+    mix-blend-mode:screen;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  .theme-phere .function-art::after {
+    background:radial-gradient(ellipse 16% 32% at 50% 62%,#fff8c6, #ff8900a6 40%,transparent 95%);
+    animation: glow .35s ease-in-out infinite alternate;
+    transform-origin: 50% 72%;
+  }
+  .theme-dj .function-art::after {
+    background: conic-gradient(from -30deg at 50% 100%, transparent,#fca6ffad 9deg,transparent 16deg 45deg,#82e2ffad 52deg,transparent 60deg);
+    transform-origin:bottom;
+    animation: beams 2s ease-in-out infinite alternate;
+  }
+  .theme-carniwal .function-art::before { animation: dance 5s ease-in-out infinite alternate }
+  .theme-carniwal .function-art::after, .theme-baraat .function-art::after {
+    background:radial-gradient(ellipse 2px 4px, #fff2ae 90%, transparent) 0 0/62px 93px,
+      radial-gradient(ellipse 3px 2px,#dc5065 90%,transparent) 0 0/81px 65px;
+    mix-blend-mode:normal;
+    animation: confettiFall 6s linear infinite;
+  }
+}
+@keyframes glow { from {opacity:.18; transform:scaleY(.88)} to {opacity:.85;transform:scaleY(1.08)} }
+@keyframes beams { from {transform:rotate(-19deg)} to {transform:rotate(19deg)} }
+@keyframes dance { from {transform:scale(1.03) translateX(-1%)} to {transform:scale(1.12) translateX(2%)} }
+@keyframes confettiFall { to {background-position:62px 186px,-81px 195px} }
+@keyframes silk { to {filter:brightness(1.18);transform:scaleX(1.03)} }
+@keyframes drift { to {background-position:119px -173px,-83px -218px} }
+@keyframes foil { 0%,25% {background-position:100% 0} 75%,100% {background-position:0 0} }
+@keyframes portrait { to {transform:scale(1.065)} }

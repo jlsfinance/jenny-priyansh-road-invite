@@ -110,10 +110,13 @@ window.WEDDING_CONFIG = {
     eyebrow: "CAPTURED MOMENTS",
     title: "Our Gallery",
     images: [
-      { src: "assets/images/gallery-1.png", alt: "Royal couple portrait beneath Rajasthan palace arch" },
-      { src: "assets/images/gallery-2.png", alt: "Marigold and rose floral mandap beside heritage pool" },
-      { src: "assets/images/gallery-3.png", alt: "Couple strolling hand-in-hand through lantern courtyard" },
-      { src: "assets/images/gallery-4.png", alt: "Brass diyas and pink bougainvillea in Rajasthan twilight" }
+      { src: "assets/images/woods.webp", alt: "Jenny and Priyansh together beneath the trees" },
+      { src: "assets/images/beach.webp", alt: "Walking by the sea at sunset" },
+      { src: "assets/images/hills.webp", alt: "A quiet moment in the hills" },
+      { src: "assets/images/palace.webp", alt: "A walk through palace arches" },
+      { src: "assets/images/forest.webp", alt: "Holding hands in the woods" },
+      { src: "assets/images/desert.webp", alt: "Evening in the dunes" },
+      { src: "assets/images/boat-illustration.webp", alt: "Illustration of Jenny and Priyansh on a boat at dusk" }
     ]
   },
 
@@ -231,11 +234,6 @@ window.WEDDING_CONFIG = {
         name: "Jenny's Family Desk",
         label: `INDIA ${jennyFamilyDeskNumber}`,
         href: `tel:${jennyFamilyDeskNumber}`
-      },
-      {
-        name: "Priyansh's Family Desk",
-        label: "INDIA +91 98000 22222",
-        href: "tel:+919800022222"
       }
     ],
     quote: "Pack your bags and join us for the celebration",

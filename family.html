@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jenny &amp; Priyansh · Family desk</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #faf3ec; color: #39252e; font: 16px/1.55 system-ui, sans-serif }
+  main { max-width: 1040px; margin: 5vh auto; padding: 18px }
+  section { margin: 24px 0; padding: clamp(16px, 4vw, 32px); border: 1px solid #e5d5c9; border-radius: 18px; background: #fffdf8 }
+  h1, h2 { font: 500 2rem Georgia, serif; color: #793c51; margin: 0 0 18px }
+  h1 { font-size: 2.5rem }
+  form { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 14px }
+  input, button { padding: 12px; font: inherit; border-radius: 8px; border: 1px solid #cfb8ae; max-width: 100% }
+  input { flex: 1 1 230px; min-width: 0 }
+  button { background: #733751; color: white; cursor: pointer }
+  table { width: 100%; border-collapse: collapse; text-align: left }
+  td, th { padding: 12px; border-bottom: 1px solid #eadacb; min-width: 110px; overflow-wrap: anywhere }
+  #link { width: 100% }
+</style>
+</head>
+<body>
+<main>
+  Jenny &amp; Priyansh · 15–16 February 2027
+  <h1>Family desk</h1>
+  <section>
+    <h2>Personal invitation</h2>
+    <form id="personal">
+      <input id="guest" aria-label="Guest or family name" placeholder="Guest or family name" maxlength="80" required>
+      <select id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+      <button>Copy invitation link</button>
+    </form>
+    <input id="link" readonly hidden aria-label="Personal invitation link">
+    <p id="copyStatus" role="status"></p>
+  </section>
+  <section>
+    <h2>Guest arrivals</h2>
+    <form id="login">
+      <input type="password" id="key" placeholder="Family access key" aria-label="Family access key" required>
+      <button>Load RSVPs</button>
+      <button type="reset">Lock</button>
+    </form>
+    <p id="summary" role="status"></p>
+    <div style="overflow:auto">
+      <table hidden>
+        <thead><tr><th>Arrival · IST</th><th>Name</th><th>Guests</th><th>Travel</th><th>Train / bus</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+const find = id => document.getElementById(id);
+find("personal").onsubmit = async event => {
+  event.preventDefault();
+  const name = find("guest").value.trim();
+  if (!name) return;
+  const url = new URL("index.html", location.href);
+  url.hash = new URLSearchParams({ guest: name, lang: find("language").value });
+  find("link").value = url.href;
+  find("link").hidden = false;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    find("copyStatus").textContent = "Link copied for " + name;
+  } catch {
+    find("link").select();
+    find("copyStatus").textContent = "Copy the selected link.";
+  }
+};
+const table = document.querySelector("table");
+const rows = table.querySelector("tbody");
+let request;
+function lock() {
+  request?.abort();
+  rows.replaceChildren();
+  table.hidden = true;
+  find("summary").textContent = "";
+}
+find("login").onreset = lock;
+find("login").onsubmit = async event => {
+  event.preventDefault();
+  lock();
+  request = new AbortController();
+  const signal = request.signal;
+  const headers = { Authorization: "Bearer " + find("key").value.trim() };
+  const summary = find("summary");
+  summary.textContent = "Loading arrivals…";
+  try {
+    let cursor;
+    const entries = [];
+    do {
+      const url = new URL("api/rsvp", location.href);
+      if (cursor) url.searchParams.set("cursor", cursor);
+      const response = await fetch(url, { headers, signal, cache: "no-store" });
+      if (response.status === 401) {
+        summary.textContent = "Check the family access key.";
+        return;
+      }
+      if (!response.ok) throw Error();
+      const page = await response.json();
+      entries.push(...page.entries);
+      cursor = page.cursor;
+    } while (cursor);
+    if (signal.aborted) return;
+    entries.sort((a,b) => a.arrivalDate.localeCompare(b.arrivalDate) || a.arrivalTime.localeCompare(b.arrivalTime));
+    let total = 0;
+    for (const entry of entries) {
+      total += entry.guests;
+      const row = rows.insertRow();
+      for (const value of [entry.arrivalDate + " · " + entry.arrivalTime, entry.name, entry.guests, entry.travelMode, entry.travelNumber || "—"]) {
+        row.insertCell().textContent = value;
+      }
+    }
+    summary.textContent = total + " guests · " + entries.length + " responses";
+    table.hidden = !entries.length;
+  } catch {
+    if (!signal.aborted) summary.textContent = "Open the hosted family desk and retry.";
+  }
+};
+window.addEventListener("pagehide", () => find("login").reset());
+</script>
+</body>
+</html>

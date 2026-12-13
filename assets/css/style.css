@@ -1061,7 +1061,7 @@ img {
   content: "";
   position: absolute;
   inset: -1%;
-  background: url("../images/wedding-functions.png") var(--scene) / 400% 200% no-repeat;
+  background: url("../images/wedding-functions.webp") var(--scene) / 400% 200% no-repeat;
   transition: transform 0.6s ease;
 }
 
@@ -1156,20 +1156,20 @@ img {
 /* Each position selects one illustration from the four-by-two sheet. */
 .theme-vinayak { --accent: #904633; }
 .theme-vinayak .function-art::before {
-  background: url("../images/vinayak-floral.png") center / cover no-repeat;
+  background: url("../images/vinayak-floral.webp") center / cover no-repeat;
 }
 .theme-carniwal { --accent: #945108; }
 .theme-carniwal .function-art::before {
-  background: url("../images/carniwal.png") center bottom / cover no-repeat;
+  background: url("../images/carniwal.webp") center bottom / cover no-repeat;
 }
 .theme-dj { --accent: #502d6a; }
 .theme-dj .function-art::before {
-  background: url("../images/dj-night.png") center bottom / cover no-repeat;
+  background: url("../images/dj-night.webp") center bottom / cover no-repeat;
 }
 .theme-mandhetani { --scene: 100% 0%; --accent: #953749; }
 .theme-baraat { --accent: #834025; }
 .theme-baraat .function-art::before {
-  background: url("../images/baraat.png") center 91% / cover no-repeat;
+  background: url("../images/baraat.webp") center 91% / cover no-repeat;
 }
 .theme-jaimala { --scene: 33.3333% 100%; --accent: #8c3953; }
 .theme-reception { --scene: 66.6667% 100%; --accent: #223952; }

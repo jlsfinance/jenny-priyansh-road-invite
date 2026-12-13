@@ -8,6 +8,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const cfg = window.WEDDING_CONFIG || {};
   hydrateFromConfig(cfg);
+  initExperience(cfg);
   initPetalsCanvas();
   const audioController = initMusicToggle(cfg);
   initCurtainIntro(cfg, audioController);
@@ -107,6 +108,8 @@ function hydrateFromConfig(cfg) {
       card.className = "gallery-card";
 
       const img = document.createElement("img");
+      img.loading = "lazy";
+      img.decoding = "async";
       img.src = item.src;
       img.alt = item.alt || "Wedding moment";
 
@@ -318,6 +321,7 @@ function initCurtainIntro(cfg, audioController) {
     if (musicBtn) musicBtn.classList.add("is-visible");
 
     const onRevealDone = () => {
+      document.body.appendChild(document.getElementById("language"));
       curtainIntro.classList.add("intro-hidden");
       unlockIntroScroll();
       animateHeroNames(immediate);
@@ -407,7 +411,7 @@ function initMusicToggle(cfg) {
   const customSrc = cfg.media?.bgMusicSrc || "";
   let externalActive = Boolean(customSrc && bgAudio);
   if (externalActive) {
-    bgAudio.preload = "auto";
+    bgAudio.preload = "none";
     bgAudio.src = customSrc;
     bgAudio.load();
   }
@@ -424,8 +428,60 @@ function initMusicToggle(cfg) {
   let droneGain = null;
   const bhupaliScaleHz = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
   let noteStep = 0;
+  const scores = [
+    [750, 0, 3, 2, 1, 0, 2, 4, 3],
+    [320, 0, 2, 4, 5, 4, 3, 2, 1],
+    [240, 0, 0, 3, 5, 0, 4, 3, 2],
+    [570, 2, 4, 3, 5, 4, 2, 1, 0],
+    [300, 3, 0, 3, 4, 5, 3, 4, 2],
+    [660, 5, 4, 3, 1, 2, 3, 4, 3],
+    [480, 0, 2, 3, 5, 7, 6, 4, 2],
+    [900, 0, 3, 5, 4, 3, 2, 1, 0]
+  ];
+  let selected = -1;
+  let fadeTimer;
+  const soundButtons = Array.from(document.querySelectorAll(".function-card-item"), (card, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "function-music";
+    button.textContent = "♫";
+    button.setAttribute("aria-pressed", "false");
+    const label = () => {
+      button.title = card.querySelector("h3").textContent.trim() + (isHindi() ? " • संगीत" : " music");
+      button.setAttribute("aria-label", button.title);
+    };
+    label();
+    document.addEventListener("languagechange", label);
+    card.appendChild(button);
+    button.onclick = () => {
+      userMuted = false;
+      selected = selected === index ? -1 : index;
+      stopSynth();
+      clearInterval(fadeTimer);
+      if (selected < 0) {
+        start();
+        return;
+      }
+      if (bgAudio && !bgAudio.paused) {
+        const before = bgAudio.volume;
+        let step = 0;
+        fadeTimer = setInterval(() => {
+          bgAudio.volume = before * (1 - ++step / 12);
+          if (step >= 12) {
+            clearInterval(fadeTimer);
+            bgAudio.pause();
+          }
+        }, 50);
+      }
+      startSynth();
+    };
+    return button;
+  });
 
   function syncUiState(playing) {
+    soundButtons.forEach((button, index) => {
+      button.setAttribute("aria-pressed", String(playing && selected === index));
+    });
     isPlaying = playing;
     musicBtn.classList.toggle("is-playing", playing);
     musicBtn.setAttribute("aria-pressed", String(playing));
@@ -476,12 +532,13 @@ function initMusicToggle(cfg) {
         droneGain.gain.setTargetAtTime(0.018, audioCtx.currentTime, 0.25);
       }
       if (!synthTimer) {
-        const pattern = [0, 2, 3, 4, 5, 4, 3, 1];
+        const [tempo, ...pattern] = scores[selected] || [1250, 0, 2, 3, 4, 5, 4, 3, 1];
+        noteStep = 0;
         playAmbientPluck(bhupaliScaleHz[pattern[noteStep % pattern.length]]);
         synthTimer = window.setInterval(() => {
           noteStep += 1;
           playAmbientPluck(bhupaliScaleHz[pattern[noteStep % pattern.length]]);
-        }, 1250);
+        }, tempo);
       }
     } catch (_) {
       // Allow UI state update cleanly even if host disables audio output
@@ -505,6 +562,7 @@ function initMusicToggle(cfg) {
   function start() {
     if (userMuted) return;
     hasStartedPlayback = true;
+    if (selected >= 0) return startSynth();
     if (externalActive) {
       const volume =
         typeof cfg.media?.bgMusicVolume === "number" ? cfg.media.bgMusicVolume : 0.55;
@@ -541,15 +599,15 @@ function initMusicToggle(cfg) {
   }
 
   function pause() {
-    if (externalActive) {
-      bgAudio.pause();
-    } else {
-      stopSynth();
-    }
+    clearInterval(fadeTimer);
+    bgAudio?.pause();
+    stopSynth();
   }
 
   if (externalActive) {
-    const syncExternal = () => syncUiState(!bgAudio.paused);
+    const syncExternal = () => {
+      if (selected < 0) syncUiState(!bgAudio.paused);
+    };
     bgAudio.addEventListener("play", syncExternal);
     bgAudio.addEventListener("playing", syncExternal);
     bgAudio.addEventListener("pause", syncExternal);
@@ -685,10 +743,11 @@ function initSaveDateScratchCard() {
     ctx.font = `600 ${fontSize}px 'Playfair Display', Georgia, serif`;
 
     ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
-    ctx.fillText("✨ Scratch here ✨", w / 2, h / 2 + 1);
+    const hint = isHindi() ? "✨ यहाँ स्क्रैच करें ✨" : "✨ Scratch here ✨";
+    ctx.fillText(hint, w / 2, h / 2 + 1);
 
     ctx.fillStyle = "#322014";
-    ctx.fillText("✨ Scratch here ✨", w / 2, h / 2);
+    ctx.fillText(hint, w / 2, h / 2);
   }
 
   function resizeScratchCanvas() {
@@ -834,6 +893,7 @@ function initSaveDateScratchCard() {
   });
 
   window.addEventListener("resize", resizeScratchCanvas, { passive: true });
+  document.addEventListener("languagechange", resizeScratchCanvas);
 
   resizeScratchCanvas();
   setTimeout(resizeScratchCanvas, 300);
@@ -844,6 +904,7 @@ function initSaveDateScratchCard() {
    4. FLUTTERING & CELEBRATION WEDDING FLOWER PETALS ENGINE
    ========================================================================== */
 function initPetalsCanvas() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const canvas = document.getElementById("petalsCanvas");
   if (!canvas) return;
 
@@ -1039,7 +1100,24 @@ function init3DCoverflowCarousel(wrapperId, trackId, prevBtnId, nextBtnId, dotsI
   const total = cards.length;
   if (total === 0) return;
 
-  let activeIndex = Math.floor(total / 2);
+  let activeIndex = 0;
+  const playButton = document.getElementById("slideshow");
+  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function updateSlideshow() {
+    const label = playing ? ["Pause slideshow", "स्लाइडशो रोकें"] : ["Play slideshow", "स्लाइडशो चलाएँ"];
+    playButton.textContent = label[isHindi() ? 1 : 0];
+    track.classList.toggle("playing", playing);
+  }
+  playButton.onclick = () => {
+    playing = !playing;
+    updateSlideshow();
+  };
+  document.addEventListener("languagechange", updateSlideshow);
+  updateSlideshow();
+  setInterval(() => {
+    const bounds = wrapper.getBoundingClientRect();
+    if (playing && !document.hidden && bounds.top < innerHeight && bounds.bottom > 0) nextSlide();
+  }, 5500);
 
   if (dotsContainer) {
     dotsContainer.replaceChildren();
@@ -1068,6 +1146,7 @@ function init3DCoverflowCarousel(wrapperId, trackId, prevBtnId, nextBtnId, dotsI
       let diff = (idx - activeIndex + total) % total;
       if (diff > total / 2) diff -= total;
 
+      card.classList.toggle("current", diff === 0);
       if (diff === 0) {
         card.style.transform = "translate3d(0, 0, 70px) scale(1) rotateY(0deg)";
         card.style.opacity = "1";
@@ -1242,11 +1321,11 @@ function initRSVPForm(cfg) {
   const submitButton = form.querySelector('button[type="submit"]');
   nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const name = nameInput.value.trim();
     if (!name) {
-      nameInput.setCustomValidity("कृपया अपना नाम लिखें।");
+      nameInput.setCustomValidity(form.lang === "en" ? "Enter your name." : "कृपया अपना नाम लिखें।");
       nameInput.reportValidity();
       return;
     }
@@ -1265,6 +1344,22 @@ function initRSVPForm(cfg) {
     ];
     if (travelNumber) message.push(`ट्रेन / बस नंबर: ${travelNumber}`);
 
+    if (location.protocol !== "file:") {
+      submitButton.disabled = true;
+      try {
+        const entry = Object.fromEntries(details);
+        entry.guests = Number(entry.guests);
+        const response = await fetch("/api/rsvp", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry), signal: AbortSignal.timeout(8000)
+        });
+        if (!response.ok) throw Error();
+      } catch {
+        if (!confirm(isHindi() ? "जानकारी सेव नहीं हो सकी। WhatsApp से भेजें?" : "Could not save your RSVP. Continue via WhatsApp?")) return;
+      } finally {
+        submitButton.disabled = false;
+      }
+    }
     window.location.assign(`https://wa.me/${number}?text=${encodeURIComponent(message.join("\n"))}`);
   });
   submitButton.disabled = false;

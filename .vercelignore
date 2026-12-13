@@ -1,0 +1,7 @@
+embers-foundry.html
+virtualfit.html
+assets/images/*.png
+!assets/images/save-the-date-bg.png
+.env*
+verification
+*.md
