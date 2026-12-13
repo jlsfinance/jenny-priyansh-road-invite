@@ -60,14 +60,14 @@ window.WEDDING_CONFIG = {
       {
         side: "right",
         emoji: "💛",
-        title: "Carniwal",
+        title: "Carnival",
         dateTime: "15 Feb | 11:00 AM to 2:00 PM",
         venue: "Pool Side"
       },
       {
         side: "left",
         emoji: "🎶",
-        title: "DJ Night",
+        title: "Sangeet",
         dateTime: "15 Feb | 07:00 PM onwards"
       },
       {
@@ -80,7 +80,7 @@ window.WEDDING_CONFIG = {
         side: "left",
         emoji: "🎺",
         title: "Baraat Procession",
-        dateTime: "16 Feb | 07:00 PM to 08:00 PM",
+        dateTime: "16 Feb | 06:30 PM to 08:00 PM",
         venue: "Resort Porch"
       },
       {
@@ -134,7 +134,7 @@ window.WEDDING_CONFIG = {
       {
         theme: "theme-carniwal",
         kicker: "DAY ONE • MIDDAY",
-        title: "Carniwal",
+        title: "Carnival",
         date: "15 February 2027",
         time: "11:00 AM – 2:00 PM",
         venue: "Pool Side",
@@ -144,7 +144,7 @@ window.WEDDING_CONFIG = {
       {
         theme: "theme-dj",
         kicker: "DAY ONE • EVENING",
-        title: "DJ Night",
+        title: "Sangeet",
         date: "15 February 2027",
         time: "7:00 PM Onwards"
       },
@@ -161,7 +161,7 @@ window.WEDDING_CONFIG = {
         title: "Baraat Procession",
         subtitle: "Royal Dhol & Celebratory March",
         date: "16 February 2027",
-        time: "7:00 PM – 8:00 PM",
+        time: "6:30 PM – 8:00 PM",
         venue: "Resort Porch",
         attire: "Royal Ethnic & Safas",
         videoSrc: ""

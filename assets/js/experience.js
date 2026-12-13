@@ -15,7 +15,7 @@ const translations = {
   "🎉 We can't wait to celebrate with you!": "🎉 आपके आने का इंतज़ार रहेगा!",
   "WEDDING TIMELINE": "विवाह कार्यक्रम", "15–16 February 2027": "15–16 फ़रवरी 2027",
   "Check-in & Welcome": "आगमन एवं स्वागत", "Arawali Ananta": "अरावली अनंता",
-  "Vinayak Sthapna": "विनायक स्थापना", Carniwal: "कार्निवल", "DJ Night": "डीजे नाइट",
+  "Vinayak Sthapna": "विनायक स्थापना", Carnival: "कार्निवल", Sangeet: "संगीत",
   Mandhetani: "मांढेतणी", "Baraat Procession": "बारात प्रस्थान",
   "Barat Swagat & Jaimala": "बारात स्वागत एवं जयमाला", Reception: "स्वागत समारोह", Phere: "फेरे",
   "Pool Side": "पूल के पास", "Resort Porch": "रिसॉर्ट का मुख्य द्वार", "Grand Lawn": "ग्रैंड लॉन",
