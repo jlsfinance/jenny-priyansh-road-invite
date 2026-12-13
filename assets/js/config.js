@@ -21,12 +21,12 @@ window.WEDDING_CONFIG = {
   groom: {
     firstName: "Jenny",
     displayName: "JENNY",
-    lineage: "With love & blessings of her family"
+    lineage: "D/o Mrs. Pushpa and Suresh Rathi"
   },
   bride: {
     firstName: "Priyansh",
     displayName: "PRIYANSH",
-    lineage: "With love & blessings of his family"
+    lineage: "S/o Mrs. Rekha and Rajesh Kela"
   },
   blessingText:
     "and to bless the couple as they embark upon their beautiful journey of togetherness.",
