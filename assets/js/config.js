@@ -211,8 +211,8 @@ window.WEDDING_CONFIG = {
       timeValue: "08:00 – 11:00 AM"
     },
     venueEyebrow: "VENUE",
-    venueTitle: "Brunch – Pool Side",
-    venueNote: "Brunch and check-out",
+    venueTitle: "Pool Side",
+    venueNote: "Check-out",
     closingNote: "Thank you for making these days ours to remember. Travel safe."
   },
 
