@@ -5,6 +5,7 @@
  * ==========================================================================
  */
 const jennyFamilyDeskNumber = "+919413821007";
+const priyanshFamilyDeskNumber = "+919429308536";
 
 window.WEDDING_CONFIG = {
   pageTitle: "Jenny & Priyansh — Wedding Invitation | Arawali Ananta, Sadadi",
@@ -234,6 +235,11 @@ window.WEDDING_CONFIG = {
         name: "Jenny's Family Desk",
         label: `INDIA ${jennyFamilyDeskNumber}`,
         href: `tel:${jennyFamilyDeskNumber}`
+      },
+      {
+        name: "Priyansh's Family Desk",
+        label: `INDIA ${priyanshFamilyDeskNumber}`,
+        href: `tel:${priyanshFamilyDeskNumber}`
       }
     ],
     quote: "Pack your bags and join us for the celebration",
