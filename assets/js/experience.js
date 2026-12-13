@@ -28,9 +28,8 @@ const translations = {
   "Royal Dhol & Celebratory March": "ढोल की थाप पर बारात", "Starlit Toast & Candlelight Feast": "तारों की छाँव में रात्रि भोज",
   "Sacred Vows Under the Sky": "अग्नि के साक्षी सात वचन",
   "Farewell with Blessings": "आशीर्वाद संग विदाई",
-  "Three days together, memories for a lifetime. Leave us with your blessings.": "तीन दिन साथ, जीवन भर की यादें। आपका आशीर्वाद बना रहे।",
-  "JENNY & PRIYANSH": "जेनी और प्रियांश", On: "दिन", Wednesday: "बुधवार", "17th": "17",
-  "FEBRUARY 2027": "फ़रवरी 2027", Morning: "सुबह", VENUE: "स्थान", "Check-out": "चेक-आउट",
+  "DAY THREE • MORNING": "तीसरा दिन • सुबह", "Check-out": "चेक-आउट",
+  "JENNY & PRIYANSH": "जेनी और प्रियांश",
   "Thank you for making these days ours to remember. Travel safe.": "इन पलों को यादगार बनाने के लिए धन्यवाद। आपकी यात्रा मंगलमय हो।",
   "JOIN US AT": "विवाह स्थल", "Sadadi (Sadri), Rajasthan": "सादड़ी, राजस्थान",
   "Nearest Airport": "नज़दीकी हवाई अड्डा", "Udaipur Maharana Pratap Airport (UDR) — approx. 60 km": "महाराणा प्रताप हवाई अड्डा, उदयपुर • लगभग 60 किमी",
@@ -53,7 +52,7 @@ const translations = {
 
 function hindiText(text) {
   if (Object.hasOwn(translations, text)) return translations[text];
-  return text.replace(/(1[56]) Feb(?:ruary)?/g, "$1 फ़रवरी").replace(/onwards/i, "से")
+  return text.replace(/(1[567]) Feb(?:ruary)?/g, "$1 फ़रवरी").replace(/onwards/i, "से")
     .replace(" to ", " से ").replace("INDIA ", "भारत ");
 }
 
@@ -141,8 +140,9 @@ function addCalendarLinks(cfg) {
   }
   document.querySelectorAll(".timeline-card").forEach((card,i) => add(card,entries[i],i));
   document.querySelectorAll(".function-card-arch").forEach((card,i) => {
-    const index = entries.findIndex(event => event.title === cfg.functions.cards[i].title);
-    if (index >= 0) add(card,entries[index],index);
+    const fn = cfg.functions.cards[i];
+    const index = entries.findIndex(event => event.title === fn.title);
+    if (index >= 0) add(card, entries[index], index);
+    else add(card, {...fn, dateTime: fn.date + " | " + fn.time}, entries.length);
   });
-  add(document.querySelector(".farewell-venue-wrap"), {title:cfg.farewell.title,dateTime:"17 Feb | 8:00 AM to 11:00 AM",venue:"Pool Side"},entries.length);
 }

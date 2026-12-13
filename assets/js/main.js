@@ -126,6 +126,7 @@ function hydrateFromConfig(cfg) {
     functionsGrid.replaceChildren();
     cfg.functions.cards.forEach((fn) => {
       const card = document.createElement("article");
+      if (fn.id) card.id = fn.id;
       card.className = `function-card-item ${fn.theme || "theme-carniwal"}`;
 
       const art = document.createElement("div");
@@ -183,21 +184,6 @@ function hydrateFromConfig(cfg) {
       functionsGrid.appendChild(card);
     });
   }
-
-  // Farewell
-  setText("farewell-title", cfg.farewell?.title);
-  setText("farewell-subtitle", cfg.farewell?.subtitle);
-  setText("farewell-monogram", cfg.farewell?.coupleMonogram);
-  setText("fw-day-label", cfg.farewell?.schedule?.dayLabel);
-  setText("fw-day-value", cfg.farewell?.schedule?.dayValue);
-  setText("fw-date-num", cfg.farewell?.schedule?.dateNum);
-  setText("fw-month-year", cfg.farewell?.schedule?.monthYear);
-  setText("fw-time-label", cfg.farewell?.schedule?.timeLabel);
-  setText("fw-time-value", cfg.farewell?.schedule?.timeValue);
-  setText("fw-venue-eyebrow", cfg.farewell?.venueEyebrow);
-  setText("fw-venue-title", cfg.farewell?.venueTitle);
-  setText("fw-venue-note", cfg.farewell?.venueNote);
-  setText("fw-closing-note", cfg.farewell?.closingNote);
 
   // Venue & Travel
   setText("venue-eyebrow", cfg.venue?.eyebrow);

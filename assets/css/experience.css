@@ -40,7 +40,6 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.farewell-section .calendar-link { color: #fff0ca }
 .function-music {
   position: absolute;
   top: 0;
@@ -54,14 +53,14 @@
   color: var(--accent);
 }
 .function-music[aria-pressed=true] { background: var(--accent); color: white }
-html:lang(hi) :is(.section-script-title,.hero-couple-name,.save-date-script,.function-title-block h3,.farewell-heading,.scratch-reveal-date,.timeline-event-title,.hero-with-word) {
+html:lang(hi) :is(.section-script-title,.hero-couple-name,.save-date-script,.function-title-block h3,.scratch-reveal-date,.timeline-event-title,.hero-with-word) {
   font-family: "Nirmala UI","Noto Sans Devanagari",sans-serif;
   font-size: clamp(1.5rem,5vw,2.6rem);
   font-weight:600;
   line-height:1.45;
 }
 html:lang(hi) :is(.function-title-block h3,.timeline-event-title,.scratch-reveal-date) { font-size:1.3rem }
-html:lang(hi) :is(p,span,button,h3,.calendar-link,.farewell-monogram) {letter-spacing:normal}
+html:lang(hi) :is(p,span,button,h3,.calendar-link) {letter-spacing:normal}
 .gold-dust, .curtain-crest-wrap::after, .function-art::after {
   position:absolute;
   inset:0;

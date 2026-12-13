@@ -188,26 +188,18 @@ window.WEDDING_CONFIG = {
         date: "16 February 2027",
         time: "11:00 PM",
         venue: "Pool Side"
+      },
+      {
+        id: "farewell",
+        theme: "theme-farewell",
+        kicker: "DAY THREE • MORNING",
+        title: "Farewell with Blessings",
+        subtitle: "Check-out",
+        date: "17 February 2027",
+        time: "8:00 AM to 11:00 AM",
+        venue: "Pool Side"
       }
     ]
-  },
-
-  farewell: {
-    title: "Farewell with Blessings",
-    subtitle: "Three days together, memories for a lifetime. Leave us with your blessings.",
-    coupleMonogram: "JENNY & PRIYANSH",
-    schedule: {
-      dayLabel: "On",
-      dayValue: "Wednesday",
-      dateNum: "17th",
-      monthYear: "FEBRUARY 2027",
-      timeLabel: "Morning",
-      timeValue: "08:00 – 11:00 AM"
-    },
-    venueEyebrow: "VENUE",
-    venueTitle: "Pool Side",
-    venueNote: "Check-out",
-    closingNote: "Thank you for making these days ours to remember. Travel safe."
   },
 
   venue: {
