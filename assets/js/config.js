@@ -112,12 +112,10 @@ window.WEDDING_CONFIG = {
     title: "Our Gallery",
     images: [
       { src: "assets/images/woods.webp", alt: "Jenny and Priyansh together beneath the trees" },
-      { src: "assets/images/beach.webp", alt: "Walking by the sea at sunset" },
-      { src: "assets/images/hills.webp", alt: "A quiet moment in the hills" },
-      { src: "assets/images/palace.webp", alt: "A walk through palace arches" },
-      { src: "assets/images/forest.webp", alt: "Holding hands in the woods" },
-      { src: "assets/images/desert.webp", alt: "Evening in the dunes" },
-      { src: "assets/images/boat-illustration.webp", alt: "Illustration of Jenny and Priyansh on a boat at dusk" }
+      { src: "assets/images/balloons.webp", alt: "Jenny and Priyansh under a pink balloon arch" },
+      { src: "assets/images/cafe.webp", alt: "Jenny and Priyansh laughing together at an outdoor café" },
+      { src: "assets/images/city-lights.webp", alt: "Jenny and Priyansh smiling under the city lights" },
+      { src: "assets/images/forest.webp", alt: "Holding hands in the woods" }
     ]
   },
 
