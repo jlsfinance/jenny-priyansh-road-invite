@@ -8,3 +8,6 @@ build.py
 verify.cjs
 *.log
 __pycache__/
+.vercel
+.env*.local
+.reanimate/
