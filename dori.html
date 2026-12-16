@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e9d6e8">
+  <meta name="description" content="Wedding invitation · Jenny &amp; Priyansh">
+  <title>Jenny &amp; Priyansh · 15–16 February 2027</title>
+  <link rel="icon" href="assets/images/jp-champagne.webp">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/dori/silk.webp">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/dori/bow.webp">
+  <link rel="preload" as="image" href="assets/dori/kalira.webp">
+  <link rel="stylesheet" href="assets/dori/dori.css">
+  <link rel="stylesheet" href="assets/dori/chapters.css">
+  <link rel="stylesheet" href="assets/dori/reply.css">
+  <script>
+    function earlyDoriTap(event) {
+      const action = event.target.closest('#pull,#skip');
+      if (action) {
+        window.doriTap = action.id;
+        document.getElementById('dori')?.setAttribute('data-waiting', '');
+      }
+    }
+    document.addEventListener('click', earlyDoriTap);
+  </script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/dori/satin.js"></script>
+  <script defer src="assets/dori/veil.js"></script>
+  <script defer src="assets/dori/garden.js"></script>
+  <script defer src="assets/dori/dori.js"></script>
+  <script defer src="assets/dori/calendar.js"></script>
+  <script defer src="assets/dori/programme.js"></script>
+  <script defer src="assets/dori/reply.js"></script>
+  <script defer src="assets/dori/chapters.js"></script>
+  <script defer src="assets/dori/mount.js"></script>
+</head>
+<body>
+<div id="invitation">
+  <main>
+    <div id="dori" data-scene="sealed">
+      <section id="garden" aria-labelledby="names" inert aria-hidden="true">
+        <div id="camera">
+          <img id="portrait" src="assets/dori/hills.webp" width="830" height="1712" alt="A floral hillside mandap illuminated at golden hour.">
+          <div class="sun"></div>
+          <canvas id="breeze" aria-hidden="true"></canvas>
+        </div>
+        <header class="blessing">
+          <img class="ganesh" src="assets/dori/ganesh.webp" alt="Shri Ganesha">
+          <p class="prayer" lang="hi" data-field="invocation">|| श्री गणेशाय नमः ||</p>
+          <h1 class="names" id="names" tabindex="-1"><bdi data-bride>Jenny</bdi> <i data-and>&amp;</i> <em data-groom>Priyansh</em></h1>
+          <p class="details"><time datetime="2027-02-15">15 &amp; 16 February 2027</time><span data-city>Arawali Ananta</span></p>
+        </header>
+      </section>
+
+      <div hidden>
+        <img id="bow" src="assets/dori/bow.webp" alt="" fetchpriority="high">
+        <img id="pearl" src="assets/dori/kalira.webp" alt="" fetchpriority="high">
+        <img id="lace" src="assets/dori/dupatta.webp" alt="">
+      </div>
+
+      <canvas id="veil" aria-hidden="true" hidden></canvas>
+
+      <section id="trousseau" aria-labelledby="pair">
+        <div id="leaves" aria-hidden="true">
+          <div class="page" id="west"></div><div class="page" id="east"></div>
+        </div>
+        <div id="ink">
+          <img class="ganesh" src="assets/dori/ganesh.webp" alt="Shri Ganesha">
+          <p class="prayer" lang="hi"><span data-field="coverLabel">शुभ विवाह</span></p>
+          <h2 class="names" id="pair"><bdi data-bride>Jenny</bdi> <i data-and>&amp;</i> <em data-groom>Priyansh</em></h2>
+          <p class="details"><time datetime="2027-02-15">15 &amp; 16 February 2027</time><span data-city>Arawali Ananta</span></p>
+        </div>
+        <div id="silhouette" aria-hidden="true"><i></i><b></b></div>
+        <canvas id="ribbons" aria-hidden="true"></canvas>
+        <canvas id="glints" aria-hidden="true"></canvas>
+        <button type="button" id="pull" aria-label="Pull the pearls down or tap the bow to open the invitation">
+          <span id="cue"><span data-hint>Pull the pearls</span>
+            <svg viewBox="0 0 24 13" aria-hidden="true"><path d="M2 1 12 10 22 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </span>
+        </button>
+      </section>
+
+      <button class="action" type="button" id="skip">Skip opening</button>
+      <button class="action" type="button" id="replay" aria-label="Replay opening" title="Replay opening" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a id="continue" href="#family"><span data-label>Our invitation</span><i aria-hidden="true"></i></a>
+      <noscript><style>#trousseau,#skip{display:none}#garden[aria-hidden]{visibility:visible}.blessing>*{opacity:1!important}#camera{transform:none!important}</style>Enable JavaScript to read the invitation.</noscript>
+    </div>
+
+    <div id="chapters" inert>
+      <section id="family" class="chapter" aria-labelledby="letter-title">
+        <h2 id="letter-title"><span data-lead>Our</span> <em>invitation</em></h2>
+        <div class="letter" data-reveal="4160">
+          <div class="stationery">
+            <i class="spray" aria-hidden="true"></i>
+            <p class="dear"></p>
+            <p class="personal" data-anchor></p>
+            <div class="two-families">
+              <div><h3><bdi data-bride></bdi> <span></span></h3><span></span><p></p></div>
+              <i aria-hidden="true">&amp;</i>
+              <div><h3><bdi data-groom></bdi> <span></span></h3><span></span><p></p></div>
+            </div>
+            <p class="with-love"></p>
+            <p class="signature"></p>
+          </div>
+          <div class="folio-cover" aria-hidden="true"><div class="medal"></div></div>
+          <div class="folio-thread" aria-hidden="true"><i></i></div>
+          <div class="paper-rain" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="date" class="chapter" aria-labelledby="pearl-title">
+        <h2 id="pearl-title"><span data-lead>Save the</span> <em>date</em></h2>
+        <div class="pearl-folio" data-reveal="7910">
+          <div class="handle" aria-hidden="true"></div>
+          <div class="pearl-seal"><img src="assets/images/jp-champagne.webp" alt="Jenny &amp; Priyansh"></div>
+          <div class="pearl-month"><h3></h3><span></span></div>
+          <div class="pearl-grid">
+            <table><thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead><tbody></tbody></table>
+          </div>
+          <p class="pearl-chosen"><time></time></p>
+        </div>
+        <template id="date-marker"><span class="pearl-mark" aria-hidden="true"><svg viewBox="0 0 44 42" fill="none"><path d="M22 38C19 34 3 24 3 13C3 2 16 0 22 10C28 0 41 2 41 13C41 24 25 35 22 38Z" stroke-width="2" stroke="currentColor"/></svg></span></template>
+        <a class="pearl-save">Add to calendar</a>
+      </section>
+
+      <section id="celebrations" class="chapter" aria-labelledby="programme-title">
+        <h2 id="programme-title"><span data-lead>The</span> <em>celebrations</em></h2>
+      </section>
+
+      <section id="keepsakes" class="chapter" aria-labelledby="album-title">
+        <h2 id="album-title"><span data-lead>Little</span> <em>moments</em></h2>
+      </section>
+
+      <section id="details" class="chapter" aria-labelledby="details-title">
+        <h2 id="details-title"><span data-lead>Good to</span> <em>know</em></h2>
+        <div class="jewellery" data-reveal="3890">
+          <div class="samples" aria-hidden="true" data-anchor><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b></div>
+          <div class="wardrobe"><div><h3></h3><p></p></div><div><h3></h3><p></p></div></div>
+        </div>
+      </section>
+
+      <section id="venue" class="chapter" aria-labelledby="destination-title">
+        <h2 id="destination-title"><span data-lead>Meet us at</span> <em>Arawali Ananta</em></h2>
+        <div class="route" data-reveal="3650">
+          <div class="valley" data-anchor>
+            <img id="palace" src="assets/images/arawali-ananta-sadri-dusk.jpg" loading="lazy" alt="Arawali Ananta Resort in Sadadi, Rajasthan at dusk">
+            <div class="haze" aria-hidden="true"></div>
+            <i class="map-pin" aria-hidden="true"></i>
+          </div>
+          <div class="arrive">
+            <h3></h3>
+            <address></address>
+            <p></p>
+            <a class="map-link" target="_blank" rel="noopener noreferrer">Get directions</a>
+            <div class="help-desks"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reply" class="chapter" lang="hi" aria-labelledby="reply-title">
+        <header class="reply-heading"><h2 id="reply-title">अपनी जानकारी भेजें</h2></header>
+        <div class="reply-folio" data-reveal="2900">
+          <div class="reply-page">
+            <div class="reply-frontispiece" data-anchor>
+              <div class="reply-sash"><p data-reply-greeting>Jenny &amp; Priyansh</p></div>
+            </div>
+            <form id="wedding-rsvp-form" class="rsvp-form">
+          <div class="rsvp-field">
+            <label for="rsvp-name" class="rsvp-label">आपका नाम *</label>
+            <input
+              id="rsvp-name"
+              name="name"
+              type="text"
+              class="rsvp-input"
+              placeholder="पूरा नाम"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="rsvp-arrival-row">
+            <div class="rsvp-field">
+              <label for="rsvp-arrival-date" class="rsvp-label">आने की तारीख *</label>
+              <select id="rsvp-arrival-date" name="arrivalDate" class="rsvp-input" required>
+                <option value="" disabled selected>तारीख चुनें</option>
+                <option value="15 फ़रवरी 2027">15 फ़रवरी</option>
+                <option value="16 फ़रवरी 2027">16 फ़रवरी</option>
+              </select>
+            </div>
+            <div class="rsvp-field">
+              <label for="rsvp-arrival-time" class="rsvp-label">पहुँचने का समय *</label>
+              <input id="rsvp-arrival-time" name="arrivalTime" type="time" class="rsvp-input" aria-describedby="rsvp-timezone" required />
+            </div>
+            <p class="rsvp-note" id="rsvp-timezone">स्थानीय समय (IST)</p>
+          </div>
+
+          <div class="rsvp-field">
+            <label for="rsvp-guests" class="rsvp-label">कितने लोग आएँगे? *</label>
+            <select id="rsvp-guests" name="guests" class="rsvp-input" required>
+              <option value="" disabled selected>मेहमानों की संख्या चुनें</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+              <option>7</option>
+              <option>8</option>
+              <option>9</option>
+              <option>10</option>
+              <option>11</option>
+              <option>12</option>
+              <option>13</option>
+              <option>14</option>
+              <option>15</option>
+              <option>16</option>
+              <option>17</option>
+              <option>18</option>
+              <option>19</option>
+              <option>20</option>
+            </select>
+          </div>
+
+          <div class="rsvp-field">
+            <label for="rsvp-travel-mode" class="rsvp-label">आप कैसे आ रहे हैं? *</label>
+            <select id="rsvp-travel-mode" name="travelMode" class="rsvp-input" required>
+              <option value="" disabled selected>यात्रा का माध्यम चुनें</option>
+              <option>कार / टैक्सी</option>
+              <option>ट्रेन</option>
+              <option>बस</option>
+              <option>फ़्लाइट</option>
+              <option>स्थानीय</option>
+              <option>अन्य</option>
+            </select>
+          </div>
+
+          <div class="rsvp-field">
+            <label for="rsvp-travel-number" class="rsvp-label">ट्रेन / बस नंबर <span class="rsvp-note">(वैकल्पिक)</span></label>
+            <input id="rsvp-travel-number" name="travelNumber" type="text" class="rsvp-input" placeholder="यदि लागू हो" maxlength="60" />
+          </div>
+
+          <div class="rsvp-actions">
+            <p class="rsvp-note" id="rsvp-notice"></p>
+            <button type="submit" class="rsvp-submit-btn" disabled>अपना RSVP भेजें</button>
+            <p class="rsvp-note">* ज़रूरी जानकारी</p>
+          </div>
+        </form>
+          </div>
+        </div>
+      </section>
+
+      <footer class="chapter last" id="farewell">
+        <div data-reveal="3640" class="sign-off">
+          <div aria-hidden="true" class="final-mark"></div>
+          <p></p>
+          <p class="autograph"><bdi data-bride></bdi> <i data-and>&amp;</i> <bdi data-groom></bdi></p>
+          <a href="#dori" class="return-link">Back to the beginning</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="tools" hidden>
+    <button type="button" id="sound" aria-pressed="false" aria-label="Play music">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 5.5 20 3v13.7c0 3.2-6.1 4.4-6.4 1.1-.2-2 2.1-3.3 4.8-3V7.2l-8.8 1.9v9c0 3.5-6.2 4.7-6.6 1.4-.2-2.1 2.3-3.5 5-3.1Z"/></svg>
+    </button>
+    <button id="guide-button" type="button" aria-haspopup="dialog" aria-label="Invitation guide">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 6.5h18M3 12h18M6 17.5h12"/></svg>
+    </button>
+    <span id="audio-note" role="status"></span>
+  </div>
+
+  <dialog id="guide" aria-labelledby="guide-label">
+    <form method="dialog"><button aria-label="Close guide">×</button></form>
+    <h2 id="guide-label"><bdi data-bride></bdi> <i data-and>&amp;</i> <bdi data-groom></bdi></h2>
+    <nav aria-label="Invitation guide">
+      <a href="#family">Family invitation</a>
+      <a href="#date">Save the date</a>
+      <a href="#celebrations">Celebrations</a>
+      <a href="#keepsakes">Little moments</a>
+      <a href="#details">Travel &amp; weather</a>
+      <a href="#venue">Venue &amp; directions</a>
+      <a href="#reply">RSVP</a>
+      <a href="#farewell">Farewell</a>
+    </nav>
+    <button type="button" id="restart">Replay opening</button>
+  </dialog>
+
+  <audio id="song" preload="auto" loop></audio>
+</div>
+</body>
+</html>
